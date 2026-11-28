@@ -174,7 +174,7 @@ export default function ContactSection() {
                   >
                     <button
                       type="submit"
-                      className="inline-flex h-11 items-center justify-center rounded-[9px] bg-[var(--ink)] px-6 text-sm font-medium text-[var(--surface)] transition-[background-color,transform] duration-150 hover:bg-[#2c2a27] active:scale-[0.98]"
+                      className="inline-flex h-11 items-center justify-center rounded-[9px] bg-[var(--accent)] px-6 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
                     >
                       Send message
                     </button>
@@ -203,11 +203,9 @@ export default function ContactSection() {
                   className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors duration-150 hover:bg-[var(--surface-raised)]/80"
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
-                    <Mail
-                      size={16}
-                      strokeWidth={1.5}
-                      className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
-                    />
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eff6ff] text-[#2563eb] dark:bg-[#1e3a8a]/40 dark:text-[#60a5fa]">
+                      <Mail size={16} strokeWidth={1.6} />
+                    </span>
                     <div className="min-w-0">
                       <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
                         Email
@@ -229,11 +227,9 @@ export default function ContactSection() {
                   className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors duration-150 hover:bg-[var(--surface-raised)]/80"
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
-                    <Phone
-                      size={16}
-                      strokeWidth={1.5}
-                      className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
-                    />
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ecfdf5] text-[#059669] dark:bg-[#064e3b]/45 dark:text-[#34d399]">
+                      <Phone size={16} strokeWidth={1.6} />
+                    </span>
                     <div className="min-w-0">
                       <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
                         Phone
@@ -251,11 +247,9 @@ export default function ContactSection() {
                 </a>
 
                 <div className="flex items-center gap-3.5 px-6 py-5">
-                  <MapPin
-                    size={16}
-                    strokeWidth={1.5}
-                    className="shrink-0 text-[var(--ink-muted)]"
-                  />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#fff7ed] text-[#ea580c] dark:bg-[#7c2d12]/35 dark:text-[#fb923c]">
+                    <MapPin size={16} strokeWidth={1.6} />
+                  </span>
                   <div>
                     <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
                       Location

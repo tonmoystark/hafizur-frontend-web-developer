@@ -36,32 +36,32 @@ const LeftSide = () => {
 
         {/* Education & Training Ledger */}
         <div className="grid grid-cols-1 gap-4 border-t border-[var(--hairline)] pt-8 sm:grid-cols-2">
-          <CardSpotlight className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg)] p-6">
-            <p className="font-mono-tabular text-xs text-[var(--accent)]">
+          <CardSpotlight className="rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-6 dark:border-[#1e3a5f] dark:bg-[var(--bg)]">
+            <span className="inline-block rounded-md bg-[#dbeafe] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/50 dark:text-[#93c5fd]">
               Education
-            </p>
+            </span>
             <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
               Bachelor of Arts (BA)
             </h4>
             <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
               Rajshahi College, Rajshahi
             </p>
-            <p className="mt-4 border-t border-[var(--hairline)] pt-3 font-mono-tabular text-xs text-[var(--ink-muted)]">
+            <p className="mt-4 border-t border-[#dbeafe] pt-3 font-mono-tabular text-xs text-[var(--ink-muted)] dark:border-[var(--hairline)]">
               4th year — running
             </p>
           </CardSpotlight>
 
-          <CardSpotlight className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg)] p-6">
-            <p className="font-mono-tabular text-xs text-[var(--accent)]">
+          <CardSpotlight className="rounded-xl border border-[#d1fae5] bg-[#f5fdf9] p-6 dark:border-[#065f46]/70 dark:bg-[var(--bg)]">
+            <span className="inline-block rounded-md bg-[#d1fae5] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium text-[#047857] dark:bg-[#064e3b]/55 dark:text-[#6ee7b7]">
               Professional training
-            </p>
+            </span>
             <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
               Full Stack Web Development (PHP)
             </h4>
             <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
               CodeJogot — Running (8 months)
             </p>
-            <p className="mt-4 border-t border-[var(--hairline)] pt-3 font-mono-tabular text-xs font-medium text-[var(--positive)]">
+            <p className="mt-4 border-t border-[#d1fae5] pt-3 font-mono-tabular text-xs font-medium text-[#047857] dark:border-[var(--hairline)] dark:text-[#34d399]">
               Frontend segment completed
             </p>
           </CardSpotlight>

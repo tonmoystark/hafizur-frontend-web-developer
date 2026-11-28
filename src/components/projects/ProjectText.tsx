@@ -60,15 +60,15 @@ export function ProjectText({
               onClick={() => onFilterChange?.(tab.id)}
               className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                 isActive
-                  ? "text-[var(--ink)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink-secondary)]"
+                  ? "text-white"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="project-filter-tab"
                   transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  className="absolute inset-0 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(24,23,21,0.05)]"
+                  className="absolute inset-0 rounded-lg bg-[var(--accent)] shadow-[0_2px_10px_rgba(37,99,235,0.28)]"
                 />
               )}
               <span className="relative z-10">{tab.label}</span>

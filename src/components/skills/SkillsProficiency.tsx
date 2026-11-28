@@ -75,9 +75,23 @@ export default function SkillsProficiency({
                     data-skill-row
                     className="group grid grid-cols-[1fr_auto_48px] items-center gap-4 px-3 py-4 -mx-3 rounded-lg transition-colors duration-150 hover:bg-[var(--surface)] sm:grid-cols-[minmax(180px,1fr)_auto_56px] sm:gap-6"
                   >
-                    {/* Icon + Name Column */}
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--surface)] text-base text-[var(--ink-secondary)] transition-[background-color,border-color,color] duration-150 group-hover:border-[var(--hairline-strong)] group-hover:bg-[var(--surface-raised)] group-hover:text-[var(--accent)]">
+                    {/* Icon + Name Column (authentic brand mark color on crisp tile) */}
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] text-base shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-transform duration-150 group-hover:scale-105 ${
+                          skill.color === "#000000" ? "text-[var(--ink)]" : ""
+                        }`}
+                        style={
+                          skill.color === "#000000"
+                            ? undefined
+                            : {
+                                color:
+                                  skill.color === "#F7DF1E"
+                                    ? "#CA8A04"
+                                    : skill.color,
+                              }
+                        }
+                      >
                         {skill.icon}
                       </span>
                       <span className="truncate text-[15px] font-medium text-[var(--ink)]">
@@ -100,8 +114,8 @@ export default function SkillsProficiency({
                               isFilled
                                 ? isLeadSkill
                                   ? "h-4 bg-[var(--accent)]"
-                                  : "h-4 bg-[var(--ink)] group-hover:bg-[var(--accent)]"
-                                : "h-2.5 bg-[rgba(24,23,21,0.12)]"
+                                  : "h-4 bg-[#60a5fa] group-hover:bg-[var(--accent-warm)]"
+                                : "h-2.5 bg-[rgba(15,23,42,0.12)] dark:bg-[rgba(220,227,238,0.14)]"
                             }`}
                           />
                         );

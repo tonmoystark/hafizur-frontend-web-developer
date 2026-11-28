@@ -108,7 +108,7 @@ export function MovingBorderFrame({
         <MovingBorderTracer duration={duration} rx={rx} ry={ry}>
           <div
             className={cn(
-              "h-20 w-20 bg-[radial-gradient(#2347C5_35%,#181715_58%,transparent_74%)] opacity-75",
+              "h-20 w-20 bg-[radial-gradient(#2563EB_32%,#F97316_58%,transparent_76%)] opacity-90",
               borderClassName
             )}
           />

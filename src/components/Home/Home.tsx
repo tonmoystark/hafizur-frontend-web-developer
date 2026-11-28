@@ -55,10 +55,14 @@ const Home = () => {
       id="home"
       className="relative overflow-hidden border-b border-[var(--hairline)] pt-16"
     >
-      {/* Whisper-Subtle Gallery Spotlight */}
+      {/* Luminous Vivid Minimalist Spotlights */}
       <Spotlight
-        className="-top-40 left-0 md:-top-24 md:left-44"
-        fill="#2347C5"
+        className="-top-40 left-0 md:-top-24 md:left-32"
+        fill="#3B82F6"
+      />
+      <Spotlight
+        className="-top-28 left-24 md:left-96 opacity-80"
+        fill="#FB923C"
       />
 
       {/* Minimal Radially-Masked Architectural Dot Field */}
@@ -67,7 +71,7 @@ const Home = () => {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(24, 23, 21, 0.1) 1px, transparent 1px)",
+            "radial-gradient(var(--hero-dot) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
           maskImage:
             "radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 100%)",
@@ -86,7 +90,7 @@ const Home = () => {
             className="lg:col-span-7"
           >
             {/* Availability Signature */}
-            <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs text-[var(--ink-secondary)] shadow-[0_1px_2px_rgba(24,23,21,0.03)]">
+            <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-3.5 py-1.5 text-xs font-medium text-[#047857] dark:border-[#065f46] dark:bg-[#064e3b]/40 dark:text-[#6ee7b7]">
               <span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[var(--positive)]"
@@ -97,7 +101,7 @@ const Home = () => {
             {/* Display Headline */}
             <h1 className="font-display text-[42px] font-normal leading-[1.04] tracking-[-0.025em] text-[var(--ink)] sm:text-[54px] lg:text-[66px]">
               Hafizur Rahman
-              <span className="block text-[var(--ink-secondary)]">
+              <span className="block text-[var(--accent)]">
                 Frontend web developer
               </span>
             </h1>
@@ -188,7 +192,7 @@ const Home = () => {
             className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none"
           >
             <CardContainer containerClassName="w-full">
-              <CardBody className="group/card relative w-full rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-3 shadow-[0_12px_36px_rgba(24,23,21,0.07)] transition-colors duration-200 hover:border-[rgba(35,71,197,0.35)]">
+              <CardBody className="group/card relative w-full rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-3 shadow-[0_12px_36px_rgba(15,23,42,0.08)] transition-colors duration-200 hover:border-[rgba(59,130,246,0.45)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
                 {/* Top Card Metadata */}
                 <CardItem
                   translateZ={26}
@@ -218,7 +222,7 @@ const Home = () => {
                           React · TypeScript · Tailwind
                         </p>
                       </div>
-                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-warm)]" />
                     </div>
                   </div>
                 </CardItem>

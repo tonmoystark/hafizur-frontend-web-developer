@@ -213,8 +213,8 @@ export function ProjectContainer() {
                     radius={220}
                     className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-[var(--bg)] transition-[border-color,box-shadow] duration-200 ${
                       isHovered
-                        ? "border-[rgba(35,71,197,0.35)] shadow-[0_14px_36px_rgba(24,23,21,0.08)]"
-                        : "border-[var(--hairline-strong)] shadow-[0_1px_2px_rgba(24,23,21,0.03)]"
+                        ? "border-[rgba(59,130,246,0.45)] shadow-[0_14px_36px_rgba(15,23,42,0.09)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
+                        : "border-[var(--hairline-strong)] shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-none"
                     }`}
                   >
                     {/* Compact Edge-to-Edge Framed Media with Floating Badges */}
@@ -247,9 +247,9 @@ export function ProjectContainer() {
                             <button
                               type="button"
                               onClick={() => setExpandedProject(project)}
-                              className="absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1 rounded-md border border-[var(--hairline-strong)] bg-[var(--surface)]/92 px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[var(--ink)] backdrop-blur-md transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                              className="absolute top-2.5 right-2.5 z-20 inline-flex items-center gap-1 rounded-md border border-[#a7f3d0] bg-[#ecfdf5]/95 px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[#047857] backdrop-blur-md transition-colors duration-150 hover:bg-[#d1fae5] dark:border-[#065f46] dark:bg-[#064e3b]/85 dark:text-[#6ee7b7] dark:hover:bg-[#065f46]"
                             >
-                              <KeyRound size={11} strokeWidth={1.5} />
+                              <KeyRound size={11} strokeWidth={1.6} />
                               <span>Demo</span>
                             </button>
                           )}
@@ -279,23 +279,17 @@ export function ProjectContainer() {
                           </p>
                         </CardItem>
 
-                        {/* Compact Inline Stack Line */}
+                        {/* Compact Tinted Stack Pills */}
                         <CardItem
                           translateZ={18}
-                          className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono-tabular text-[11px] text-[var(--ink-muted)]"
+                          className="mt-3 flex flex-wrap items-center gap-1.5"
                         >
-                          {project.stack.map((tech, idx) => (
+                          {project.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="inline-flex items-center gap-2"
+                              className="rounded-md border border-[#dbeafe] bg-[#eff6ff] px-2 py-0.5 font-mono-tabular text-[10px] font-medium text-[#1d4ed8] dark:border-[#1e3a8a]/60 dark:bg-[#1e3a8a]/30 dark:text-[#93c5fd]"
                             >
-                              <span>{tech}</span>
-                              {idx < project.stack.length - 1 && (
-                                <span
-                                  aria-hidden="true"
-                                  className="h-1 w-1 rounded-full bg-[var(--hairline-strong)]"
-                                />
-                              )}
+                              {tech}
                             </span>
                           ))}
                         </CardItem>
@@ -311,7 +305,7 @@ export function ProjectContainer() {
                             href={project.liveLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--ink)] px-3 text-xs font-medium text-[var(--surface)] transition-[background-color,transform] duration-150 hover:bg-[#2c2a27] active:scale-[0.98]"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-xs font-medium text-white shadow-[0_2px_10px_rgba(37,99,235,0.22)] transition-[background-color,transform] duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
                           >
                             <span>Live</span>
                             <ArrowUpRight size={13} strokeWidth={1.6} />
@@ -359,7 +353,7 @@ export function ProjectContainer() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setExpandedProject(null)}
-              className="fixed inset-0 bg-[#181715]/45 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#0a0e17]/65 backdrop-blur-sm"
             />
 
             <motion.div
@@ -370,7 +364,7 @@ export function ProjectContainer() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] shadow-[0_24px_64px_rgba(24,23,21,0.18)]"
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)] shadow-[0_24px_64px_rgba(10,14,23,0.35)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
             >
               {/* Modal Image Preview */}
               <div className="relative bg-[var(--bg-deep)]">
@@ -448,7 +442,7 @@ export function ProjectContainer() {
                     <MovingBorderFrame
                       duration={3200}
                       containerClassName="w-full"
-                      className="h-10 gap-2 border-0 bg-[var(--ink)] text-sm font-medium text-[var(--surface)] hover:bg-[#2c2a27]"
+                      className="h-10 gap-2 border-0 bg-[var(--accent)] text-sm font-medium text-white hover:bg-[var(--accent-hover)]"
                     >
                       <span>Launch live site</span>
                       <ArrowUpRight size={15} strokeWidth={1.5} />

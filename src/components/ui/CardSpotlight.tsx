@@ -23,7 +23,7 @@ export function CardSpotlight({
     mouseY.set(e.clientY - top);
   };
 
-  const spotlightBg = useMotionTemplate`radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, rgba(35, 71, 197, 0.055), transparent 76%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, rgba(37, 99, 235, 0.10), rgba(249, 115, 22, 0.04) 45%, transparent 76%)`;
   const dotMask = useMotionTemplate`radial-gradient(${radius * 0.8}px circle at ${mouseX}px ${mouseY}px, white, transparent 76%)`;
 
   return (
@@ -49,7 +49,7 @@ export function CardSpotlight({
         className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(24, 23, 21, 0.14) 1px, transparent 1px)",
+            "radial-gradient(var(--spotlight-dot) 1px, transparent 1px)",
           backgroundSize: "18px 18px",
           maskImage: dotMask,
           WebkitMaskImage: dotMask,

@@ -1,6 +1,7 @@
 import HeadName from "../others/HeadName";
 import { MiddleNav } from "./MiddleNav";
 import { ContactBtn } from "../others/ContactBtn";
+import { ThemeToggle } from "../others/ThemeToggle";
 import { Menu } from "lucide-react";
 
 interface HeaderProps {
@@ -9,11 +10,12 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ setOpen }) => {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[var(--hairline)] bg-[var(--bg)]/92 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[var(--hairline)] bg-[var(--bg)]/90 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6 md:px-10">
         <HeadName />
         <MiddleNav />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <div className="hidden md:block">
             <ContactBtn size="sm" />
           </div>

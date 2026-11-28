@@ -47,10 +47,10 @@ export function BackgroundBeams({ className }: { className?: string }) {
                 delay: idx * 1.1,
               }}
             >
-              <stop offset="0%" stopColor="#2347C5" stopOpacity="0" />
-              <stop offset="45%" stopColor="#2347C5" stopOpacity="0.26" />
-              <stop offset="68%" stopColor="#181715" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#181715" stopOpacity="0" />
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
+              <stop offset="42%" stopColor="#2563EB" stopOpacity="0.48" />
+              <stop offset="70%" stopColor="#F97316" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#F97316" stopOpacity="0" />
             </motion.linearGradient>
           ))}
         </defs>
@@ -60,7 +60,7 @@ export function BackgroundBeams({ className }: { className?: string }) {
           <g key={`beam-path-${idx}`}>
             <path
               d={d}
-              stroke="rgba(24, 23, 21, 0.05)"
+              stroke="var(--beam-track)"
               strokeWidth="1"
             />
             <path

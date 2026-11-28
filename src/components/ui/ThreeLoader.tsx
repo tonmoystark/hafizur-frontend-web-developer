@@ -103,12 +103,12 @@ export function ThreeLoader({ onRevealStart, onComplete }: ThreeLoaderProps) {
               onAnimationComplete={() => {
                 if (isExiting && isLast) finishLoader();
               }}
-              className="relative h-full flex-1 border-r border-[rgba(24,23,21,0.06)] bg-[var(--bg-deep)] last:border-r-0"
+              className="relative h-full flex-1 border-r border-[rgba(15,23,42,0.06)] bg-[var(--bg-deep)] last:border-r-0 dark:border-[rgba(220,227,238,0.06)]"
             >
-              {/* Crisp Warm Copper Bottom Edge on Peel */}
+              {/* Vivid Cobalt-to-Coral Bottom Edge on Peel */}
               <div
-                className={`absolute right-0 bottom-0 left-0 h-[1.5px] bg-[var(--accent)] transition-opacity duration-200 ${
-                  isExiting ? "opacity-85" : "opacity-0"
+                className={`absolute right-0 bottom-0 left-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent-warm)] transition-opacity duration-200 ${
+                  isExiting ? "opacity-90" : "opacity-0"
                 }`}
               />
             </motion.div>
@@ -127,7 +127,7 @@ export function ThreeLoader({ onRevealStart, onComplete }: ThreeLoaderProps) {
         transition={{ duration: 0.3, ease: CONTENT_EASE }}
         className="relative z-10 flex flex-col items-center"
       >
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)] font-mono-tabular text-sm font-medium text-[var(--ink)]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)] font-mono-tabular text-sm font-medium text-white shadow-[0_8px_24px_rgba(37,99,235,0.28)]">
           HR
         </span>
 

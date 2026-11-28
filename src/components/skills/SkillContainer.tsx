@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SkillsProficiency from "./SkillsProficiency";
+import SnowfallBackground from "./SnowfallBackground";
 import { skillsData } from "./skills";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -239,9 +240,12 @@ const SkillContainer = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="border-b border-[var(--hairline)] py-20 lg:py-28"
+      className="relative border-b border-[var(--hairline)] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
+      {/* Falling Snowballs Canvas Background */}
+      <SnowfallBackground />
+
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Editorial Index & Scrubbed Progress Rail */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
@@ -379,7 +383,7 @@ const SkillContainer = () => {
       <div
         ref={ribbonWrapRef}
         aria-hidden="true"
-        className="mt-16 overflow-hidden border-y border-[var(--hairline)] bg-[var(--bg-deep)] py-6 select-none lg:mt-24 lg:py-8"
+        className="relative z-10 mt-16 overflow-hidden border-y border-[var(--hairline)] bg-[var(--bg-deep)]/85 py-6 backdrop-blur-[2px] select-none lg:mt-24 lg:py-8"
       >
         <div
           ref={ribbonTopRef}
@@ -389,18 +393,18 @@ const SkillContainer = () => {
             (name, idx) => (
               <span
                 key={`top-${name}-${idx}`}
-                className="flex items-center gap-8 font-display text-2xl font-normal tracking-[-0.01em] text-[rgba(24,23,21,0.18)] sm:text-3xl"
+                className="flex items-center gap-8 font-display text-2xl font-normal tracking-[-0.01em] text-[rgba(15,23,42,0.2)] dark:text-[rgba(220,227,238,0.22)] sm:text-3xl"
               >
                 <span
                   className={
                     name === "React" || name === "JavaScript"
-                      ? "text-[rgba(24,23,21,0.48)]"
+                      ? "text-[var(--accent)]"
                       : undefined
                   }
                 >
                   {name}
                 </span>
-                <span className="h-1 w-1 rounded-full bg-[var(--accent)] opacity-55" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-warm)] opacity-75" />
               </span>
             )
           )}
@@ -414,12 +418,12 @@ const SkillContainer = () => {
             (name, idx) => (
               <span
                 key={`bottom-${name}-${idx}`}
-                className="flex items-center gap-8 font-mono-tabular text-sm text-[rgba(24,23,21,0.24)] sm:text-base"
+                className="flex items-center gap-8 font-mono-tabular text-sm text-[rgba(15,23,42,0.28)] dark:text-[rgba(220,227,238,0.3)] sm:text-base"
               >
                 <span
                   className={
                     name === "Typescript" || name === "GSAP"
-                      ? "text-[rgba(35,71,197,0.65)]"
+                      ? "text-[var(--accent-warm)]"
                       : undefined
                   }
                 >

@@ -6,7 +6,7 @@ const HeadName = () => {
     >
       <span
         aria-hidden="true"
-        className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-[var(--hairline-strong)] bg-[var(--surface)] font-mono-tabular text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(24,23,21,0.04)]"
+        className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--accent)] font-mono-tabular text-xs font-medium text-white shadow-[0_2px_8px_rgba(37,99,235,0.28)]"
       >
         HR
       </span>

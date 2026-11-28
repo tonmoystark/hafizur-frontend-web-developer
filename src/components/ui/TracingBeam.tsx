@@ -81,10 +81,10 @@ export function TracingBeam({
               y1={y1}
               y2={y2}
             >
-              <stop stopColor="#181715" stopOpacity="0" />
-              <stop offset="0.25" stopColor="#181715" />
-              <stop offset="0.65" stopColor="#2347C5" />
-              <stop offset="1" stopColor="#2347C5" stopOpacity="0" />
+              <stop stopColor="#2563EB" stopOpacity="0" />
+              <stop offset="0.25" stopColor="#2563EB" />
+              <stop offset="0.65" stopColor="#F97316" />
+              <stop offset="1" stopColor="#F97316" stopOpacity="0" />
             </motion.linearGradient>
           </defs>
         </svg>

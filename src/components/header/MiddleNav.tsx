@@ -33,7 +33,7 @@ export function MiddleNav() {
               <motion.span
                 layoutId="nav-hover-pill"
                 transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                className="absolute inset-0 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface-raised)]"
+                className="absolute inset-0 rounded-lg bg-[var(--accent-soft)]"
               />
             )}
             <span className="relative z-10">{link.label}</span>

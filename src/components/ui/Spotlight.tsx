@@ -5,7 +5,7 @@ interface SpotlightProps {
   fill?: string;
 }
 
-export function Spotlight({ className, fill = "#2347C5" }: SpotlightProps) {
+export function Spotlight({ className, fill = "#3B82F6" }: SpotlightProps) {
   return (
     <svg
       className={cn(
@@ -25,7 +25,7 @@ export function Spotlight({ className, fill = "#2347C5" }: SpotlightProps) {
           ry="273.501"
           transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)"
           fill={fill}
-          fillOpacity="0.09"
+          fillOpacity="0.16"
         />
       </g>
       <defs>

@@ -16,8 +16,9 @@ const allSkillNames = skillsData.flatMap((group) =>
   group.skills.map((skill) => skill.name)
 );
 
-const ribbonRowTop = allSkillNames.slice(0, 7);
-const ribbonRowBottom = allSkillNames.slice(7);
+const ribbonMid = Math.ceil(allSkillNames.length / 2);
+const ribbonRowTop = allSkillNames.slice(0, ribbonMid);
+const ribbonRowBottom = allSkillNames.slice(ribbonMid);
 
 const SkillContainer = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -397,7 +398,9 @@ const SkillContainer = () => {
               >
                 <span
                   className={
-                    name === "React" || name === "JavaScript"
+                    name === "React" ||
+                    name === "Next.js" ||
+                    name === "JavaScript"
                       ? "text-[var(--accent)]"
                       : undefined
                   }
@@ -422,7 +425,9 @@ const SkillContainer = () => {
               >
                 <span
                   className={
-                    name === "Typescript" || name === "GSAP"
+                    name === "TypeScript" ||
+                    name === "Prisma" ||
+                    name === "Node.js"
                       ? "text-[var(--accent-warm)]"
                       : undefined
                   }

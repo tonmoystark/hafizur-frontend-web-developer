@@ -95,14 +95,12 @@ const SkillContainer = () => {
         const heading = chapterEl.querySelector<HTMLElement>(
           "[data-chapter-heading]"
         );
-        const rows = chapterEl.querySelectorAll<HTMLElement>("[data-skill-row]");
-        const counters =
-          chapterEl.querySelectorAll<HTMLElement>("[data-skill-count]");
+        const tiles = chapterEl.querySelectorAll<HTMLElement>("[data-skill-tile]");
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: chapterEl,
-            start: "top 84%",
+            start: "top 86%",
             once: true,
           },
         });
@@ -113,7 +111,7 @@ const SkillContainer = () => {
             { scaleX: 0 },
             {
               scaleX: 1,
-              duration: 0.7,
+              duration: 0.65,
               ease: "power3.out",
               transformOrigin: "left center",
             },
@@ -128,67 +126,28 @@ const SkillContainer = () => {
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.55,
               ease: "power3.out",
             },
             0.08
           );
         }
 
-        if (rows.length > 0) {
+        if (tiles.length > 0) {
           tl.fromTo(
-            rows,
+            tiles,
             { y: 18, opacity: 0 },
             {
               y: 0,
               opacity: 1,
               duration: 0.45,
-              stagger: 0.055,
+              stagger: 0.045,
               ease: "power2.out",
+              clearProps: "transform",
             },
-            0.16
+            0.14
           );
         }
-
-        // Precision tick bars fill sequentially
-        rows.forEach((row, rowIdx) => {
-          const activeTicks = row.querySelectorAll<HTMLElement>(
-            "[data-tick-active='true']"
-          );
-          if (activeTicks.length > 0) {
-            tl.fromTo(
-              activeTicks,
-              { scaleY: 0.25, opacity: 0.25 },
-              {
-                scaleY: 1,
-                opacity: 1,
-                duration: 0.32,
-                stagger: 0.025,
-                ease: "power2.out",
-                transformOrigin: "bottom center",
-              },
-              0.22 + rowIdx * 0.05
-            );
-          }
-        });
-
-        // Tabular percentage counters animate from 0 to target level
-        counters.forEach((counterEl, cIdx) => {
-          const target = Number(counterEl.dataset.target ?? 0);
-          const proxy = { value: 0 };
-          tl.to(
-            proxy,
-            {
-              value: target,
-              duration: 0.75,
-              ease: "power2.out",
-              onUpdate: () => {
-                counterEl.textContent = `${Math.round(proxy.value)}%`;
-              },
-            },
-            0.2 + cIdx * 0.05
-          );
-        });
       });
 
       // Scroll-scrubbed dual typographic index band (moves only when scrolling)

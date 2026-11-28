@@ -37,9 +37,8 @@ export function ProjectText({
           Featured projects
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Interactive web applications built with React, Tailwind CSS, and
-          JavaScript. Hover any card for 3D depth or inspect screenshots with
-          the zoom lens.
+          Rotate through shipped applications on the left dial to inspect each
+          project&apos;s live preview, demo credentials, and stack on the right.
         </p>
       </div>
 

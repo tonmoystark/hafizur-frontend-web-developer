@@ -105,14 +105,30 @@ const ProjectData: ProjectContainerProps[] = [
   },
 ];
 
+const WIPE_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
 const PANEL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ProjectContainer() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [dialRotation, setDialRotation] = useState<number>(0);
+  const [filterPulse, setFilterPulse] = useState<number>(0);
+  const [transitionKind, setTransitionKind] = useState<"filter" | "step">(
+    "step"
+  );
   const [isAutoRotating, setIsAutoRotating] = useState<boolean>(true);
   const [isHoveringDial, setIsHoveringDial] = useState<boolean>(false);
+
+  const filterCounts = useMemo<Record<ProjectFilter, number>>(
+    () => ({
+      All: ProjectData.length,
+      React: ProjectData.filter((p) => p.stack.includes("React")).length,
+      JavaScript: ProjectData.filter((p) => p.stack.includes("JavaScript"))
+        .length,
+      Demo: ProjectData.filter((p) => Boolean(p.credentials?.length)).length,
+    }),
+    []
+  );
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return ProjectData;
@@ -126,11 +142,19 @@ export function ProjectContainer() {
   const safeIndex = count > 0 ? selectedIndex % count : 0;
   const activeProject = filteredProjects[safeIndex] ?? ProjectData[0];
 
-  const handleFilterChange = useCallback((nextFilter: ProjectFilter) => {
-    setActiveFilter(nextFilter);
-    setSelectedIndex(0);
-    setDialRotation(0);
-  }, []);
+  // Unique orbital recalibration spin + aperture wipe when clicking any filter tab
+  const handleFilterChange = useCallback(
+    (nextFilter: ProjectFilter) => {
+      if (nextFilter === activeFilter) return;
+      setTransitionKind("filter");
+      setActiveFilter(nextFilter);
+      setSelectedIndex(0);
+      // Spin cleanly to the next multiple of 360deg so the dial sweeps a full calibration arc
+      setDialRotation((prev) => Math.floor(prev / 360) * 360 - 360);
+      setFilterPulse((prev) => prev + 1);
+    },
+    [activeFilter]
+  );
 
   // Rotate dial via shortest angular delta so 05 -> 01 advances smoothly
   const selectProject = useCallback(
@@ -145,6 +169,7 @@ export function ProjectContainer() {
       if (indexDelta > count / 2) indexDelta -= count;
       if (indexDelta < -count / 2) indexDelta += count;
 
+      setTransitionKind("step");
       setSelectedIndex(normalizedTarget);
       setDialRotation((prev) => prev - indexDelta * stepAngle);
     },
@@ -172,8 +197,6 @@ export function ProjectContainer() {
     (p) => p.title === activeProject.title
   );
   const activePlateNum = String(originalIndex + 1).padStart(2, "0");
-
-  // Orbital radius scaled cleanly for mobile & desktop via CSS custom property
   const stepAngle = count > 0 ? 360 / count : 360;
 
   return (
@@ -183,6 +206,7 @@ export function ProjectContainer() {
         onFilterChange={handleFilterChange}
         visibleCount={filteredProjects.length}
         totalCount={ProjectData.length}
+        counts={filterCounts}
       />
 
       {/* Split Layout: Left Rotating Project Dial + Right Detailed Project Showcase */}
@@ -204,6 +228,21 @@ export function ProjectContainer() {
                   "radial-gradient(circle, rgba(37,99,235,0.16) 0%, rgba(249,115,22,0.08) 55%, transparent 75%)",
               }}
             />
+
+            {/* Sonar Calibration Pulse Ring fired whenever filter changes */}
+            <AnimatePresence>
+              {filterPulse > 0 && (
+                <motion.div
+                  key={`sonar-${filterPulse}`}
+                  aria-hidden="true"
+                  initial={{ scale: 0.35, opacity: 0.85 }}
+                  animate={{ scale: 1.06, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.65, ease: PANEL_EASE }}
+                  className="pointer-events-none absolute inset-2 z-20 rounded-full border-2 border-[var(--accent)] shadow-[0_0_24px_rgba(37,99,235,0.35)]"
+                />
+              )}
+            </AnimatePresence>
 
             {/* Slowly Rotating Outer Precision Calibration Ring (SVG) */}
             <motion.svg
@@ -251,7 +290,7 @@ export function ProjectContainer() {
               className="pointer-events-none absolute h-[244px] w-[244px] rounded-full border border-[var(--hairline-strong)] sm:h-[292px] sm:w-[292px] lg:h-[316px] lg:w-[316px]"
             />
 
-            {/* Fixed 3-O'Clock Active Focal Pointer (points directly toward Right Detail Panel) */}
+            {/* Fixed 3-O'Clock Active Focal Pointer */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute right-0 top-1/2 z-20 hidden -translate-y-1/2 items-center gap-1 lg:flex"
@@ -260,19 +299,24 @@ export function ProjectContainer() {
               <span className="h-2 w-2 rounded-full bg-[var(--accent-warm)] shadow-[0_0_10px_rgba(249,115,22,0.75)]" />
             </div>
 
-            {/* Rotating Bar Assembly carrying all Project Nodes */}
+            {/* Rotating Bar Assembly carrying all Filtered Project Nodes */}
             <motion.div
               animate={{ rotate: dialRotation }}
-              transition={{ type: "spring", stiffness: 120, damping: 20, mass: 0.9 }}
+              transition={{
+                type: "spring",
+                stiffness: transitionKind === "filter" ? 90 : 120,
+                damping: transitionKind === "filter" ? 17 : 20,
+                mass: 0.9,
+              }}
               className="relative z-10 h-full w-full [--orbit-r:122px] sm:[--orbit-r:146px] lg:[--orbit-r:158px]"
             >
-              {/* Rotating Radial Spoke Lines to Every Project */}
+              {/* Rotating Radial Spoke Lines to Every Filtered Project */}
               {filteredProjects.map((project, idx) => {
                 const angle = idx * stepAngle;
                 const isSelected = idx === safeIndex;
                 return (
                   <div
-                    key={`spoke-${project.title}`}
+                    key={`spoke-${activeFilter}-${project.title}`}
                     aria-hidden="true"
                     className="pointer-events-none absolute top-1/2 left-1/2 origin-left"
                     style={{
@@ -280,7 +324,15 @@ export function ProjectContainer() {
                       transform: `translateY(-50%) rotate(${angle}deg)`,
                     }}
                   >
-                    <div
+                    <motion.div
+                      initial={{ scaleX: 0, opacity: 0 }}
+                      animate={{ scaleX: 1, opacity: 1 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: idx * 0.04,
+                        ease: PANEL_EASE,
+                      }}
+                      style={{ transformOrigin: "left center" }}
                       className={`h-px w-full transition-colors duration-300 ${
                         isSelected
                           ? "bg-gradient-to-r from-[var(--accent)] via-[var(--accent)] to-[var(--accent-warm)]"
@@ -291,7 +343,7 @@ export function ProjectContainer() {
                 );
               })}
 
-              {/* Project Nodes Orbiting Around the Rotating Bar */}
+              {/* Project Nodes Orbiting Around the Rotating Bar (cleanly separated transform layers) */}
               {filteredProjects.map((project, idx) => {
                 const angle = idx * stepAngle;
                 const origIdx = ProjectData.findIndex(
@@ -302,56 +354,73 @@ export function ProjectContainer() {
 
                 return (
                   <div
-                    key={project.title}
+                    key={`${activeFilter}-${project.title}`}
                     className="absolute top-1/2 left-1/2"
                     style={{
                       transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(var(--orbit-r)) rotate(${-angle}deg)`,
                     }}
                   >
-                    {/* Counter-rotate so thumbnail & number always remain perfectly upright */}
-                    <motion.button
-                      type="button"
-                      onClick={() => selectProject(idx)}
-                      animate={{ rotate: -dialRotation }}
+                    {/* Inner layer handles radial bloom scale & opacity without touching orbital transform */}
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.45 }}
+                      animate={{ opacity: 1, scale: 1 }}
                       transition={{
-                        type: "spring",
-                        stiffness: 120,
-                        damping: 20,
-                        mass: 0.9,
+                        duration: 0.36,
+                        delay: idx * 0.05,
+                        ease: PANEL_EASE,
                       }}
-                      aria-label={`Select project ${num}: ${project.title}`}
-                      aria-pressed={isSelected}
-                      className={`group relative flex flex-col items-center justify-center rounded-2xl border p-1.5 transition-[border-color,background-color,box-shadow,transform] duration-200 ${
-                        isSelected
-                          ? "z-30 scale-110 border-[var(--accent)] bg-[var(--surface)] shadow-[0_10px_28px_rgba(37,99,235,0.28)]"
-                          : "z-10 border-[var(--hairline-strong)] bg-[var(--surface)]/95 opacity-85 hover:scale-105 hover:border-[var(--accent)] hover:opacity-100"
-                      }`}
                     >
-                      <div className="relative h-12 w-16 overflow-hidden rounded-lg bg-[var(--bg-deep)] sm:h-14 sm:w-20">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="h-full w-full object-cover object-top"
-                          loading="lazy"
-                        />
-                        <span
-                          className={`absolute top-1 left-1 rounded px-1 py-0.2 font-mono-tabular text-[9px] font-medium ${
-                            isSelected
-                              ? "bg-[var(--accent)] text-white"
-                              : "bg-[var(--bg)]/85 text-[var(--ink)]"
-                          }`}
-                        >
-                          {num}
-                        </span>
-                      </div>
-                    </motion.button>
+                      {/* Counter-rotate so thumbnail & number always remain perfectly upright */}
+                      <motion.button
+                        type="button"
+                        onClick={() => selectProject(idx)}
+                        animate={{ rotate: -dialRotation }}
+                        transition={{
+                          type: "spring",
+                          stiffness: transitionKind === "filter" ? 90 : 120,
+                          damping: transitionKind === "filter" ? 17 : 20,
+                          mass: 0.9,
+                        }}
+                        aria-label={`Select project ${num}: ${project.title}`}
+                        aria-pressed={isSelected}
+                        className={`group relative flex flex-col items-center justify-center rounded-2xl border p-1.5 transition-[border-color,background-color,box-shadow,transform] duration-200 ${
+                          isSelected
+                            ? "z-30 scale-110 border-[var(--accent)] bg-[var(--surface)] shadow-[0_10px_28px_rgba(37,99,235,0.28)]"
+                            : "z-10 border-[var(--hairline-strong)] bg-[var(--surface)]/95 opacity-85 hover:scale-105 hover:border-[var(--accent)] hover:opacity-100"
+                        }`}
+                      >
+                        <div className="relative h-12 w-16 overflow-hidden rounded-lg bg-[var(--bg-deep)] sm:h-14 sm:w-20">
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="h-full w-full object-cover object-top"
+                            loading="lazy"
+                          />
+                          <span
+                            className={`absolute top-1 left-1 rounded px-1 py-0.2 font-mono-tabular text-[9px] font-medium ${
+                              isSelected
+                                ? "bg-[var(--accent)] text-white"
+                                : "bg-[var(--bg)]/85 text-[var(--ink)]"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                        </div>
+                      </motion.button>
+                    </motion.div>
                   </div>
                 );
               })}
             </motion.div>
 
-            {/* Center Hub Readout */}
-            <div className="pointer-events-none absolute z-20 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)]/95 px-3 text-center shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-md dark:shadow-[0_12px_36px_rgba(0,0,0,0.55)] sm:h-32 sm:w-32">
+            {/* Center Hub Readout (pulses cleanly when filter switches) */}
+            <motion.div
+              key={`hub-${activeFilter}-${activePlateNum}`}
+              initial={{ scale: 0.92, opacity: 0.7 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.28, ease: PANEL_EASE }}
+              className="pointer-events-none absolute z-20 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface)]/95 px-3 text-center shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-md dark:shadow-[0_12px_36px_rgba(0,0,0,0.55)] sm:h-32 sm:w-32"
+            >
               <span className="font-mono-tabular text-[10px] text-[var(--accent)]">
                 {activePlateNum} / {String(ProjectData.length).padStart(2, "0")}
               </span>
@@ -359,7 +428,7 @@ export function ProjectContainer() {
                 {activeProject.title}
               </p>
               <span className="mt-1.5 h-1 w-6 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-warm)]" />
-            </div>
+            </motion.div>
           </div>
 
           {/* Interactive Dial Controls & Quick Project Rail */}
@@ -418,42 +487,108 @@ export function ProjectContainer() {
             </div>
 
             {/* Compact Clickable Project Index Strip */}
-            <div className="flex flex-wrap justify-center gap-1.5">
-              {filteredProjects.map((project, idx) => {
-                const origIdx = ProjectData.findIndex(
-                  (p) => p.title === project.title
-                );
-                const isSelected = idx === safeIndex;
-                return (
-                  <button
-                    key={project.title}
-                    type="button"
-                    onClick={() => selectProject(idx)}
-                    className={`rounded-lg border px-2.5 py-1 font-mono-tabular text-[11px] transition-colors duration-150 ${
-                      isSelected
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-[0_2px_10px_rgba(37,99,235,0.25)]"
-                        : "border-[var(--hairline-strong)] bg-[var(--bg)] text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
-                    }`}
-                  >
-                    {String(origIdx + 1).padStart(2, "0")} ·{" "}
-                    {project.title.split(" ")[0]}
-                  </button>
-                );
-              })}
-            </div>
+            <motion.div
+              layout
+              className="flex flex-wrap justify-center gap-1.5"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredProjects.map((project, idx) => {
+                  const origIdx = ProjectData.findIndex(
+                    (p) => p.title === project.title
+                  );
+                  const isSelected = idx === safeIndex;
+                  return (
+                    <motion.button
+                      key={`${activeFilter}-pill-${project.title}`}
+                      layout
+                      initial={{ opacity: 0, scale: 0.85, y: 6 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.85, y: -6 }}
+                      transition={{
+                        duration: 0.24,
+                        delay: idx * 0.03,
+                        ease: PANEL_EASE,
+                      }}
+                      type="button"
+                      onClick={() => selectProject(idx)}
+                      className={`rounded-lg border px-2.5 py-1 font-mono-tabular text-[11px] transition-colors duration-150 ${
+                        isSelected
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-[0_2px_10px_rgba(37,99,235,0.25)]"
+                          : "border-[var(--hairline-strong)] bg-[var(--bg)] text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {String(origIdx + 1).padStart(2, "0")} ·{" "}
+                      {project.title.split(" ")[0]}
+                    </motion.button>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Detailed Info of the Selected Project */}
-        <div className="lg:col-span-7">
+        {/* RIGHT COLUMN: Detailed Info with Unique Aperture Wipe on Filter Change */}
+        <div className="relative lg:col-span-7">
           <AnimatePresence mode="wait">
             <motion.article
-              key={activeProject.title}
-              initial={{ opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -14 }}
-              transition={{ duration: 0.34, ease: PANEL_EASE }}
+              key={`${activeFilter}-${activeProject.title}`}
+              initial={
+                transitionKind === "filter"
+                  ? {
+                      clipPath: "inset(0% 100% 0% 0% round 16px)",
+                      opacity: 0.55,
+                      scale: 0.97,
+                    }
+                  : {
+                      opacity: 0,
+                      x: 20,
+                    }
+              }
+              animate={
+                transitionKind === "filter"
+                  ? {
+                      clipPath: "inset(0% 0% 0% 0% round 16px)",
+                      opacity: 1,
+                      scale: 1,
+                    }
+                  : {
+                      opacity: 1,
+                      x: 0,
+                    }
+              }
+              exit={
+                transitionKind === "filter"
+                  ? {
+                      clipPath: "inset(0% 0% 0% 100% round 16px)",
+                      opacity: 0.4,
+                      scale: 0.97,
+                      transition: { duration: 0.24, ease: WIPE_EASE },
+                    }
+                  : {
+                      opacity: 0,
+                      x: -16,
+                      transition: { duration: 0.22, ease: PANEL_EASE },
+                    }
+              }
+              transition={
+                transitionKind === "filter"
+                  ? { duration: 0.48, ease: WIPE_EASE }
+                  : { duration: 0.34, ease: PANEL_EASE }
+              }
+              className="relative"
             >
+              {/* Luminous Left-to-Right Scanner Line sweeping across panel on Filter Switch */}
+              {transitionKind === "filter" && filterPulse > 0 && (
+                <motion.div
+                  key={`scanline-${filterPulse}`}
+                  aria-hidden="true"
+                  initial={{ left: "-2%", opacity: 0.95 }}
+                  animate={{ left: "102%", opacity: 0 }}
+                  transition={{ duration: 0.52, ease: WIPE_EASE }}
+                  className="pointer-events-none absolute top-0 bottom-0 z-30 w-[2px] bg-gradient-to-b from-[var(--accent)] via-[var(--accent-warm)] to-[var(--accent)] shadow-[0_0_16px_rgba(37,99,235,0.65)]"
+                />
+              )}
+
               <CardSpotlight
                 radius={340}
                 className="overflow-hidden rounded-2xl border border-[var(--hairline-strong)] bg-[var(--bg)] shadow-[0_14px_40px_rgba(15,23,42,0.07)] dark:shadow-[0_20px_56px_rgba(0,0,0,0.5)]"
@@ -529,7 +664,7 @@ export function ProjectContainer() {
                     </p>
                   </div>
 
-                  {/* Structured Demo Credentials (preserved intact) */}
+                  {/* Structured Demo Credentials */}
                   {activeProject.credentials && (
                     <div className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)] p-4">
                       <div className="mb-2 flex items-center gap-1.5 font-mono-tabular text-xs font-medium text-[var(--accent)]">

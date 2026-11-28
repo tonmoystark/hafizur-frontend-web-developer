@@ -19,7 +19,7 @@ const AboutContainer = () => {
             </h2>
           </div>
           <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
-            Humanities to frontend engineering
+            Full-stack web engineering
           </p>
         </div>
 

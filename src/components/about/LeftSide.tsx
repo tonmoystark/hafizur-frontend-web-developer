@@ -15,21 +15,19 @@ const LeftSide = () => {
           </h3>
           <div className="space-y-4 text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
             <p>
-              Although I began my academic journey outside of computer science,
-              I discovered a strong passion for web development that inspired me
-              to transition into the tech field. Since then, I have dedicated
-              myself to mastering frontend development and building responsive
-              web applications.
+              I have developed my web development skills through hands-on
+              projects and courses by Hitesh Choudhary on Udemy, including
+              Complete Web Development and React & Next.js. My current tech
+              stack includes React, Next.js, JavaScript, TypeScript, Node.js,
+              TailwindCSS, PostgreSQL, and Prisma. I also received foundational
+              training at CodeJogot.
             </p>
             <p>
-              I completed professional training at CodeJogot, where I gained
-              hands-on experience working with React, JavaScript, and Tailwind
-              CSS to create real-world projects.
-            </p>
-            <p>
-              I am now actively seeking a frontend internship opportunity where
-              I can apply my skills, learn from experienced developers, and
-              contribute to impactful products.
+              As a junior web developer, I focus on writing clean, maintainable
+              code, following good engineering practices, and solving real-world
+              problems. I am looking forward to joining an engineering team
+              where I can contribute my skills, learn from experienced
+              developers, and grow through meaningful projects.
             </p>
           </div>
         </div>
@@ -38,16 +36,17 @@ const LeftSide = () => {
         <div className="grid grid-cols-1 gap-4 border-t border-[var(--hairline)] pt-8 sm:grid-cols-2">
           <CardSpotlight className="rounded-xl border border-[#dbeafe] bg-[#f8fbff] p-6 dark:border-[#1e3a5f] dark:bg-[var(--bg)]">
             <span className="inline-block rounded-md bg-[#dbeafe] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium text-[#1d4ed8] dark:bg-[#1e3a8a]/50 dark:text-[#93c5fd]">
-              Education
+              Professional training
             </span>
             <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
-              Bachelor of Arts (BA)
+              Complete Web Development
             </h4>
             <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-              Rajshahi College, Rajshahi
+              Udemy · Hitesh Choudhary
             </p>
             <p className="mt-4 border-t border-[#dbeafe] pt-3 font-mono-tabular text-xs text-[var(--ink-muted)] dark:border-[var(--hairline)]">
-              4th year — running
+              Full-stack fundamentals, MERN stack, and traditional web
+              development
             </p>
           </CardSpotlight>
 
@@ -56,13 +55,13 @@ const LeftSide = () => {
               Professional training
             </span>
             <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
-              Full Stack Web Development (PHP)
+              React & Next.js
             </h4>
             <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-              CodeJogot — Running (8 months)
+              Udemy · Hitesh Choudhary 
             </p>
             <p className="mt-4 border-t border-[#d1fae5] pt-3 font-mono-tabular text-xs font-medium text-[#047857] dark:border-[var(--hairline)] dark:text-[#34d399]">
-              Frontend segment completed
+              Modern frontend development, React ecosystem, and Next.js
             </p>
           </CardSpotlight>
         </div>

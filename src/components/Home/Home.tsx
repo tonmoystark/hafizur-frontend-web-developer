@@ -8,10 +8,10 @@ import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const roles = [
-  "Frontend Developer",
-  "JavaScript Enthusiast",
-  "React Developer",
-  "Web Developer",
+  "Full-Stack Web Developer",
+  "MERN Stack Developer",
+  "Next.js & React Developer",
+  "Backend Developer",
   "TypeScript Enthusiast",
   "UI Engineer",
 ];
@@ -42,7 +42,7 @@ const Home = () => {
       () => {
         setSubIndex((prev) => prev + (deleting ? -1 : 1));
       },
-      deleting ? 40 : 80
+      deleting ? 40 : 80,
     );
 
     setText(roles[index].substring(0, subIndex));
@@ -95,14 +95,14 @@ const Home = () => {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[var(--positive)]"
               />
-              <span>Open to frontend internships · Rajshahi, Bangladesh</span>
+              <span>Junior Full-Stack Web Developer</span>
             </div>
 
             {/* Display Headline */}
             <h1 className="font-display text-[42px] font-normal leading-[1.04] tracking-[-0.025em] text-[var(--ink)] sm:text-[54px] lg:text-[66px]">
               Hafizur Rahman
               <span className="block text-[var(--accent)]">
-                Frontend web developer
+                Full-Stack Web Developer
               </span>
             </h1>
 
@@ -121,9 +121,9 @@ const Home = () => {
 
             {/* Lead Statement */}
             <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg sm:leading-[1.6]">
-              Building responsive, structured web applications with React,
-              TypeScript, and Tailwind CSS. Trained at CodeJogot and looking to
-              contribute to an engineering team.
+              Building modern, scalable web applications with Next.js,
+              TypeScript, and Node.js, focusing on clean architecture and
+              meaningful user experiences.
             </p>
 
             {/* Primary & Secondary Actions */}
@@ -150,35 +150,35 @@ const Home = () => {
             <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[var(--hairline)] pt-8 sm:grid-cols-3">
               <div>
                 <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
-                  Training
+                  Coursework · Udemy
                 </p>
                 <p className="mt-1.5 text-sm font-medium text-[var(--ink)]">
+                  MERN Web Development
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  Hitesh Choudhary
+                </p>
+              </div>
+              <div>
+                <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                  Coursework · Udemy
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-[var(--ink)]">
+                  React & Next.js with AI
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  Hitesh Choudhary
+                </p>
+              </div>
+              <div>
+                <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                  Program · Hands-on
+                </p>
+                <p className="mt-1.5 text-sm font-medium text-[var(--ink)]">
+                  React, PHP & Laravel
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                   CodeJogot
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Frontend completed
-                </p>
-              </div>
-              <div>
-                <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
-                  Education
-                </p>
-                <p className="mt-1.5 text-sm font-medium text-[var(--ink)]">
-                  Rajshahi College
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  Bachelor of Arts, 4th year
-                </p>
-              </div>
-              <div>
-                <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
-                  Selected work
-                </p>
-                <p className="mt-1.5 font-mono-tabular text-sm font-medium text-[var(--ink)]">
-                  05 shipped apps
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  React, TypeScript, JS
                 </p>
               </div>
             </div>
@@ -219,7 +219,7 @@ const Home = () => {
                           Hafizur Rahman
                         </p>
                         <p className="font-mono-tabular text-[11px] text-[var(--ink-muted)]">
-                          React · TypeScript · Tailwind
+                          MERN · TypeScript · Next.js
                         </p>
                       </div>
                       <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-warm)]" />
@@ -232,7 +232,7 @@ const Home = () => {
                   translateZ={30}
                   className="mt-3 flex items-center justify-between px-1.5 pb-0.5 font-mono-tabular text-xs text-[var(--ink-muted)]"
                 >
-                  <span>Frontend Engineer</span>
+                  <span>Full-Stack Web Developer</span>
                   <span>24.37° N, 88.60° E</span>
                 </CardItem>
               </CardBody>

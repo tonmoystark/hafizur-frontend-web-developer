@@ -67,7 +67,11 @@ export default function ContactSection() {
             </h2>
           </div>
           <div className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[var(--ink-muted)]">
-            <MapPin size={14} strokeWidth={1.6} className="text-[var(--accent-warm)]" />
+            <MapPin
+              size={14}
+              strokeWidth={1.6}
+              className="text-[var(--accent-warm)]"
+            />
             <span>Rajshahi, Bangladesh</span>
           </div>
         </div>
@@ -81,15 +85,16 @@ export default function ContactSection() {
             <div className="max-w-xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-1 text-xs font-medium text-[#047857] dark:border-[#065f46] dark:bg-[#064e3b]/40 dark:text-[#6ee7b7]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--positive)]" />
-                <span>Open to frontend internships</span>
+                <span>Open to junior full-stack roles</span>
               </div>
 
               <h3 className="font-display text-2xl font-normal leading-tight tracking-[-0.015em] text-[var(--ink)] sm:text-3xl lg:text-[38px]">
                 Let&apos;s build something together
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                Have a frontend internship, team role, or project in mind? Reach
-                out directly via email, phone, or any profile below.
+                Have a junior developer opportunity, collaboration, or
+                interesting project in mind? I'd love to connect. Feel free to
+                reach out via email, phone, or any of my profiles below.
               </p>
             </div>
 
@@ -112,7 +117,11 @@ export default function ContactSection() {
                 href="tel:+8801700962184"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg)] px-5 font-mono-tabular text-xs font-medium text-[var(--ink)] transition-colors duration-150 hover:border-[var(--accent)] hover:bg-[var(--surface-raised)]"
               >
-                <Phone size={15} strokeWidth={1.6} className="text-[var(--positive)]" />
+                <Phone
+                  size={15}
+                  strokeWidth={1.6}
+                  className="text-[var(--positive)]"
+                />
                 <span>+880 1700-962184</span>
               </a>
             </div>
@@ -157,7 +166,7 @@ export default function ContactSection() {
                   </div>
                 </CardSpotlight>
               </a>
-            )
+            ),
           )}
         </div>
       </div>

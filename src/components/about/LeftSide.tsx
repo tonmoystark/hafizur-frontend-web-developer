@@ -1,53 +1,73 @@
+import { TracingBeam } from "../ui/TracingBeam";
+import { CardSpotlight } from "../ui/CardSpotlight";
+
 const LeftSide = () => {
   return (
-    <div className="space-y-8 w-fit">
-      {/* About */}
-
-      <div>
-        <h2 className="text-3xl text-center sm:text-left font-semibold mb-4">
-          About Me
-        </h2>
-        <p className="text-gray-400 sm:w-[80%] w-full leading-relaxed">
-          Although I began my academic journey outside of computer science, I
-          discovered a strong passion for web development that inspired me to
-          transition into the tech field. Since then, I have dedicated myself to
-          mastering frontend development and building modern, responsive web
-          applications.
-        </p>
-        <p className="text-gray-400 sm:w-[80%] my-2 w-full leading-relaxed">
-          I completed professional training at CodeJogot, where I gained
-          hands-on experience working with React, JavaScript, and Tailwind CSS
-          to create real-world projects.
-        </p>
-        <p className="text-gray-400 sm:w-[80%] w-full leading-relaxed">
-          I am now actively seeking a frontend internship opportunity where I
-          can apply my skills, learn from experienced developers, and contribute
-          to impactful products.
-        </p>
-      </div>
-
-      {/* Education */}
-      <div className="my-5">
-        <h3 className="text-xl font-semibold mb-2">Education</h3>
-        <div className="text-gray-400">
-          <p className="font-medium text-white">Bachelor of Arts (BA)</p>
-          <p>Rajshahi College, Rajshahi</p>
-          <p>4th year — running</p>
-        </div>
-      </div>
-
-      {/* Training */}
-      <div>
-        <h3 className="text-xl font-semibold mb-2">Professional Training</h3>
-        <div className="text-gray-400">
-          <p className="font-medium text-white">
-            Full Stack Web Development (PHP)
+    <TracingBeam>
+      <div className="space-y-10">
+        {/* Narrative */}
+        <div className="space-y-4">
+          <p className="font-mono-tabular text-xs text-[var(--accent)]">
+            Story
           </p>
-          <p>CodeJogot — Running (8 months)</p>
-          <p>Frontend segment completed</p>
+          <h3 className="font-display text-2xl font-normal text-[var(--ink)]">
+            About me
+          </h3>
+          <div className="space-y-4 text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+            <p>
+              Although I began my academic journey outside of computer science,
+              I discovered a strong passion for web development that inspired me
+              to transition into the tech field. Since then, I have dedicated
+              myself to mastering frontend development and building responsive
+              web applications.
+            </p>
+            <p>
+              I completed professional training at CodeJogot, where I gained
+              hands-on experience working with React, JavaScript, and Tailwind
+              CSS to create real-world projects.
+            </p>
+            <p>
+              I am now actively seeking a frontend internship opportunity where
+              I can apply my skills, learn from experienced developers, and
+              contribute to impactful products.
+            </p>
+          </div>
+        </div>
+
+        {/* Education & Training Ledger */}
+        <div className="grid grid-cols-1 gap-4 border-t border-[var(--hairline)] pt-8 sm:grid-cols-2">
+          <CardSpotlight className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg)] p-6">
+            <p className="font-mono-tabular text-xs text-[var(--accent)]">
+              Education
+            </p>
+            <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
+              Bachelor of Arts (BA)
+            </h4>
+            <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+              Rajshahi College, Rajshahi
+            </p>
+            <p className="mt-4 border-t border-[var(--hairline)] pt-3 font-mono-tabular text-xs text-[var(--ink-muted)]">
+              4th year — running
+            </p>
+          </CardSpotlight>
+
+          <CardSpotlight className="rounded-xl border border-[var(--hairline-strong)] bg-[var(--bg)] p-6">
+            <p className="font-mono-tabular text-xs text-[var(--accent)]">
+              Professional training
+            </p>
+            <h4 className="mt-3 text-base font-medium text-[var(--ink)]">
+              Full Stack Web Development (PHP)
+            </h4>
+            <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+              CodeJogot — Running (8 months)
+            </p>
+            <p className="mt-4 border-t border-[var(--hairline)] pt-3 font-mono-tabular text-xs font-medium text-[var(--positive)]">
+              Frontend segment completed
+            </p>
+          </CardSpotlight>
         </div>
       </div>
-    </div>
+    </TracingBeam>
   );
 };
 

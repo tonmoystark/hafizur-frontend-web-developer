@@ -9,19 +9,25 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ setOpen }) => {
   return (
-    <div
-      className="flex justify-between fixed z-50 w-full top-0 items-center sm:px-10 md:px-14 lg:px-20 px-5 py-3 bg-slate-900/70 
-backdrop-blur-lg  border-b border-white/10 "
-    >
-      <HeadName />
-      <MiddleNav />
-      <div className="flex gap-5 sm:gap-2 items-center">
-        <div  className="invisible">
-          <ContactBtn />
+    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[var(--hairline)] bg-[var(--bg)]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6 md:px-10">
+        <HeadName />
+        <MiddleNav />
+        <div className="flex items-center gap-3">
+          <div className="hidden md:block">
+            <ContactBtn size="sm" />
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open navigation menu"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors duration-150 hover:bg-[var(--surface-raised)] md:hidden"
+          >
+            <Menu size={18} strokeWidth={1.5} />
+          </button>
         </div>
-        <Menu onClick={() => setOpen(true)} className="text-white sm:hidden" />
       </div>
-    </div>
+    </header>
   );
 };
 

@@ -1,8 +1,17 @@
 import { useRef, useState } from "react";
-import { Mail, Phone, Github, Linkedin } from "lucide-react";
-import { MagicCard } from "../ui/MagicCard";
+import {
+  ArrowUpRight,
+  Check,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { ConfettiFireworks } from "../ui/ConfettiFireworks";
-
+import { BackgroundBeams } from "../ui/BackgroundBeams";
+import { CardSpotlight } from "../ui/CardSpotlight";
+import { MovingBorderFrame } from "../ui/MovingBorder";
 
 interface FormData {
   user_name: string;
@@ -41,10 +50,10 @@ export default function ContactSection() {
     try {
       setLoading(true);
 
-      // 🔥 Replace this with EmailJS / backend integration
+      // Replace this with EmailJS / backend integration
       await new Promise((res) => setTimeout(res, 1500));
 
-      setSuccessMessage("Message sent successfully 🎉");
+      setSuccessMessage("Message sent successfully");
       setShowConfetti(true);
 
       setFormData({
@@ -65,120 +74,243 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="px-6 md:px-20 bg-linear-to-b from-slate-800 via-rose-950/50 to-slate-800 py-24   mx-auto">
-      {/* Heading */}
-      <div className="text-center mb-16">
-        <h2 className="text-sm tracking-widest text-sky-400 uppercase">
-          Connect With Me
-        </h2>
+    <section id="contact" className="relative overflow-hidden py-20 lg:py-28">
+      {/* Aceternity Background Beams */}
+      <BackgroundBeams className="opacity-85" />
 
-        <h1 className="text-3xl lg:text-4xl font-bold text-slate-100 mt-2">
-          Get in Touch
-        </h1>
+      <div className="relative z-10 mx-auto max-w-[1200px] px-6 md:px-10">
+        {/* Section Header */}
+        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[var(--hairline)] pb-6 sm:flex-row sm:items-end lg:mb-14">
+          <div>
+            <p className="font-mono-tabular text-xs text-[var(--accent)]">
+              04 · Contact
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-normal leading-[1.15] tracking-[-0.015em] text-[var(--ink)] sm:text-4xl">
+              Get in touch
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
+            If you have a frontend internship, project inquiry, or question,
+            send a message below or reach out directly.
+          </p>
+        </div>
 
-        <p className="mt-4 text-slate-400 max-w-xl mx-auto">
-          I'd love to hear from you! If you have any questions, comments,
-          or feedback, feel free to send a message.
-        </p>
-      </div>
-
-      {/* Flex Layout */}
-      <div className="flex flex-col lg:flex-row gap-12 items-start justify-center">
-        {/* LEFT: Form */}
-        <div className="w-full lg:w-175">
-          <MagicCard className="rounded-2xl bg-white/5 backdrop-blur-lg border border-white/10">
-            <div className="p-6 lg:p-10">
-              <form ref={formRef} onSubmit={submitHandler}>
-                <div className="flex flex-col lg:flex-row gap-4">
+        {/* 12-Column Split */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Form wrapped in CardSpotlight */}
+          <CardSpotlight className="rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)]/95 p-6 backdrop-blur-sm sm:p-8 lg:col-span-7">
+            <form ref={formRef} onSubmit={submitHandler} className="space-y-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-medium text-[var(--ink-secondary)]"
+                  >
+                    Name
+                  </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="user_name"
                     required
-                    placeholder="Enter your name"
+                    placeholder="Your name"
                     value={formData.user_name}
                     onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 focus:border-emerald-400 outline-none px-4 py-3 rounded-xl text-slate-200 placeholder-slate-400 transition"
-                  />
-
-                  <input
-                    type="email"
-                    name="user_email"
-                    required
-                    placeholder="Enter your email"
-                    value={formData.user_email}
-                    onChange={handleChange}
-                    className="w-full bg-white/5 border border-white/10 focus:border-emerald-400 outline-none px-4 py-3 rounded-xl text-slate-200 placeholder-slate-400 transition"
+                    className="h-11 w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg)]/90 px-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-[border-color,background-color] duration-150 focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
 
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-medium text-[var(--ink-secondary)]"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="user_email"
+                    required
+                    placeholder="you@example.com"
+                    value={formData.user_email}
+                    onChange={handleChange}
+                    className="h-11 w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg)]/90 px-4 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-[border-color,background-color] duration-150 focus:border-[var(--accent)] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-xs font-medium text-[var(--ink-secondary)]"
+                >
+                  Message
+                </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   required
-                  placeholder="Share your idea"
+                  placeholder="Share details about a role, project, or question"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full bg-white/5 border border-white/10 focus:border-emerald-400 outline-none px-4 py-3 rounded-xl text-slate-200 placeholder-slate-400 transition mt-5 h-40 resize-none"
+                  className="h-40 w-full resize-none rounded-lg border border-[var(--hairline-strong)] bg-[var(--bg)]/90 px-4 py-3 text-sm leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-[border-color,background-color] duration-150 focus:border-[var(--accent)] focus:outline-none"
                 />
+              </div>
 
-                <button
-                  type="submit"
-                  disabled={!isFormValid || loading}
-                  className={`w-full mt-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                    !isFormValid || loading
-                      ? "bg-slate-700 text-slate-400 cursor-not-allowed"
-                      : "bg-linear-to-r from-cyan-500 to-blue-500 hover:scale-[1.02] hover:shadow-lg hover:shadow-cyan-500/30 text-white"
-                  }`}
-                >
-                  {loading ? "Sending..." : "Send Message"}
-                </button>
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                {!isFormValid || loading ? (
+                  <button
+                    type="submit"
+                    disabled
+                    className="inline-flex h-11 cursor-not-allowed items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-raised)] px-6 text-sm font-medium text-[var(--ink-muted)]"
+                  >
+                    {loading ? "Sending..." : "Send message"}
+                  </button>
+                ) : (
+                  <MovingBorderFrame
+                    duration={3200}
+                    className="border-0 bg-transparent p-0"
+                  >
+                    <button
+                      type="submit"
+                      className="inline-flex h-11 items-center justify-center rounded-[9px] bg-[var(--ink)] px-6 text-sm font-medium text-[var(--surface)] transition-[background-color,transform] duration-150 hover:bg-[#2c2a27] active:scale-[0.98]"
+                    >
+                      Send message
+                    </button>
+                  </MovingBorderFrame>
+                )}
 
                 {successMessage && (
-                  <p className="text-green-400 text-sm mt-4 text-center">
-                    {successMessage}
+                  <p
+                    role="status"
+                    className="inline-flex items-center gap-2 text-sm text-[var(--positive)]"
+                  >
+                    <Check size={16} strokeWidth={1.75} />
+                    <span>{successMessage}</span>
                   </p>
                 )}
-              </form>
+              </div>
+            </form>
+          </CardSpotlight>
+
+          {/* Right: Direct Contact Ledger */}
+          <div className="space-y-4 lg:col-span-5">
+            <CardSpotlight className="rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface)]/95 backdrop-blur-sm">
+              <div className="divide-y divide-[var(--hairline)]">
+                <a
+                  href="mailto:tonmoy.a009@gmail.com"
+                  className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors duration-150 hover:bg-[var(--surface-raised)]/80"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <Mail
+                      size={16}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                        Email
+                      </p>
+                      <p className="mt-0.5 truncate text-sm text-[var(--ink)]">
+                        tonmoy.a009@gmail.com
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.5}
+                    className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                  />
+                </a>
+
+                <a
+                  href="tel:+8801700962184"
+                  className="group flex items-center justify-between gap-4 px-6 py-5 transition-colors duration-150 hover:bg-[var(--surface-raised)]/80"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <Phone
+                      size={16}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                        Phone
+                      </p>
+                      <p className="mt-0.5 font-mono-tabular text-sm text-[var(--ink)]">
+                        +880 1700-962184
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.5}
+                    className="shrink-0 text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                  />
+                </a>
+
+                <div className="flex items-center gap-3.5 px-6 py-5">
+                  <MapPin
+                    size={16}
+                    strokeWidth={1.5}
+                    className="shrink-0 text-[var(--ink-muted)]"
+                  />
+                  <div>
+                    <p className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                      Location
+                    </p>
+                    <p className="mt-0.5 text-sm text-[var(--ink)]">
+                      Rajshahi, Bangladesh
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </CardSpotlight>
+
+            <div className="grid grid-cols-2 gap-3">
+              <a
+                href="https://github.com/tonmoystark"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-12 items-center justify-between rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)]/95 px-4 text-sm font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(24,23,21,0.04)] backdrop-blur-sm transition-colors duration-150 hover:border-[rgba(35,71,197,0.35)] hover:bg-[var(--surface-raised)]"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Github
+                    size={16}
+                    strokeWidth={1.5}
+                    className="text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                  />
+                  <span>GitHub</span>
+                </span>
+                <ArrowUpRight
+                  size={15}
+                  strokeWidth={1.5}
+                  className="text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/md-hafizur-rahman-69b723258/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-12 items-center justify-between rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface)]/95 px-4 text-sm font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(24,23,21,0.04)] backdrop-blur-sm transition-colors duration-150 hover:border-[rgba(35,71,197,0.35)] hover:bg-[var(--surface-raised)]"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <Linkedin
+                    size={16}
+                    strokeWidth={1.5}
+                    className="text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                  />
+                  <span>LinkedIn</span>
+                </span>
+                <ArrowUpRight
+                  size={15}
+                  strokeWidth={1.5}
+                  className="text-[var(--ink-muted)] transition-colors duration-150 group-hover:text-[var(--accent)]"
+                />
+              </a>
             </div>
-          </MagicCard>
-        </div>
-
-        {/* RIGHT: Contact Info */}
-        <div className="w-full lg:w-1/3 space-y-6">
-          <a
-            href="mailto:tonmoy.a009@gmail.com"
-            className="flex items-center gap-4 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-sky-400 hover:bg-white/10 transition group"
-          >
-            <Mail className="text-sky-400 group-hover:scale-110 transition" />
-            <span className="text-slate-200">
-              tonmoy.a009@gmail.com
-            </span>
-          </a>
-
-          <div className="flex items-center gap-4 p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md hover:border-sky-400 hover:bg-white/10 transition group">
-            <Phone className="text-sky-400" />
-            <span className="text-slate-200">
-              +880 1700-962184
-            </span>
-          </div>
-
-          <div className="flex gap-4 pt-4">
-            <a
-              href="https://github.com/tonmoystark"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-xl border border-white/10 bg-white/5 hover:border-sky-400 hover:bg-white/10 transition"
-            >
-              <Github className="text-slate-200 hover:text-white transition" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/md-hafizur-rahman-69b723258/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-xl border border-white/10 bg-white/5 hover:border-sky-400 hover:bg-white/10 transition"
-            >
-              <Linkedin className="text-slate-200 hover:text-white transition" />
-            </a>
           </div>
         </div>
       </div>

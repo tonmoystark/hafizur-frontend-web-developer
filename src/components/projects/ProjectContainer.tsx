@@ -4,11 +4,7 @@ import { Lens } from "../ui/Lens";
 import { CardSpotlight } from "../ui/CardSpotlight";
 import { MovingBorderFrame } from "../ui/MovingBorder";
 import { ProjectText, type ProjectFilter } from "./ProjectText";
-import pro1 from "../../assets/pro1.webp";
-import pro2 from "../../assets/pro2.webp";
-import pro3 from "../../assets/pro3.webp";
-import pro4 from "../../assets/pro4.webp";
-import pro5 from "../../assets/pro5.webp";
+
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -38,7 +34,7 @@ interface ProjectContainerProps {
 
 const ProjectData: ProjectContainerProps[] = [
   {
-    image: pro1,
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro1.webp",
     title: "Task Flow Management App",
     category: "Role-based dashboard",
     description:
@@ -54,7 +50,7 @@ const ProjectData: ProjectContainerProps[] = [
     domain: "task-flow-employee-task-manager.vercel.app",
   },
   {
-    image: pro2,
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro2.webp",
     title: "Mood Tracking App",
     category: "Personal analytics UI",
     description:
@@ -68,7 +64,7 @@ const ProjectData: ProjectContainerProps[] = [
     domain: "mood-tracking-ui.vercel.app",
   },
   {
-    image: pro3,
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro3.webp",
     title: "Bookmark Manager App",
     category: "Productivity utility",
     description:
@@ -82,7 +78,7 @@ const ProjectData: ProjectContainerProps[] = [
     domain: "bookmark-manager-weld.vercel.app",
   },
   {
-    image: pro4,
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro4.webp",
     title: "Frontend Developer Portfolio",
     category: "Personal site",
     description:
@@ -93,7 +89,7 @@ const ProjectData: ProjectContainerProps[] = [
     domain: "tonmoystark.github.io/FrontEnd-Developer-Tonmoy",
   },
   {
-    image: pro5,
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro5.webp",
     title: "Quiz App",
     category: "Interactive assessment",
     description:
@@ -114,7 +110,7 @@ export function ProjectContainer() {
   const [dialRotation, setDialRotation] = useState<number>(0);
   const [filterPulse, setFilterPulse] = useState<number>(0);
   const [transitionKind, setTransitionKind] = useState<"filter" | "step">(
-    "step"
+    "step",
   );
   const [isAutoRotating, setIsAutoRotating] = useState<boolean>(true);
   const [isHoveringDial, setIsHoveringDial] = useState<boolean>(false);
@@ -127,7 +123,7 @@ export function ProjectContainer() {
         .length,
       Demo: ProjectData.filter((p) => Boolean(p.credentials?.length)).length,
     }),
-    []
+    [],
   );
 
   const filteredProjects = useMemo(() => {
@@ -153,7 +149,7 @@ export function ProjectContainer() {
       setDialRotation((prev) => Math.floor(prev / 360) * 360 - 360);
       setFilterPulse((prev) => prev + 1);
     },
-    [activeFilter]
+    [activeFilter],
   );
 
   // Rotate dial via shortest angular delta so 05 -> 01 advances smoothly
@@ -173,7 +169,7 @@ export function ProjectContainer() {
       setSelectedIndex(normalizedTarget);
       setDialRotation((prev) => prev - indexDelta * stepAngle);
     },
-    [count, safeIndex]
+    [count, safeIndex],
   );
 
   // Gentle auto-rotation every 4.5s (pauses on hover, reduced-motion, or manual pause)
@@ -194,7 +190,7 @@ export function ProjectContainer() {
   }, [isAutoRotating, isHoveringDial, count, safeIndex, selectProject]);
 
   const originalIndex = ProjectData.findIndex(
-    (p) => p.title === activeProject.title
+    (p) => p.title === activeProject.title,
   );
   const activePlateNum = String(originalIndex + 1).padStart(2, "0");
   const stepAngle = count > 0 ? 360 / count : 360;
@@ -347,7 +343,7 @@ export function ProjectContainer() {
               {filteredProjects.map((project, idx) => {
                 const angle = idx * stepAngle;
                 const origIdx = ProjectData.findIndex(
-                  (p) => p.title === project.title
+                  (p) => p.title === project.title,
                 );
                 const num = String(origIdx + 1).padStart(2, "0");
                 const isSelected = idx === safeIndex;
@@ -494,7 +490,7 @@ export function ProjectContainer() {
               <AnimatePresence mode="popLayout">
                 {filteredProjects.map((project, idx) => {
                   const origIdx = ProjectData.findIndex(
-                    (p) => p.title === project.title
+                    (p) => p.title === project.title,
                   );
                   const isSelected = idx === safeIndex;
                   return (
@@ -599,7 +595,10 @@ export function ProjectContainer() {
                     <span className="font-medium text-[var(--accent)]">
                       {activePlateNum}
                     </span>
-                    <span aria-hidden="true" className="text-[var(--ink-muted)]">
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--ink-muted)]"
+                    >
                       ·
                     </span>
                     <span className="text-[var(--ink-secondary)]">
@@ -646,6 +645,7 @@ export function ProjectContainer() {
                         <img
                           src={activeProject.image}
                           alt={activeProject.title}
+                          loading="lazy"
                           className="h-full w-full object-cover object-top"
                         />
                       </div>

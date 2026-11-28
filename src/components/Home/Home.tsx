@@ -206,10 +206,11 @@ const Home = () => {
                 <CardItem translateZ={48} className="w-full">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--bg-deep)]">
                     <img
-                      src={myImage}
+                      src="https://ik.imagekit.io/hafizur/portfolio/myimage.webp"
                       alt="Portrait of Hafizur Rahman"
                       fetchPriority="high"
                       className="h-full w-full object-cover object-top"
+                      loading="lazy"
                     />
 
                     {/* Minimal Floating Caption Bar */}

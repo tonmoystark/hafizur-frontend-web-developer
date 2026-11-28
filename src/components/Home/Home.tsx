@@ -1,4 +1,4 @@
-import myImage from "../../assets/myimage.webp";
+
 import { ContactBtn } from "../others/ContactBtn";
 import DownloadButton from "../others/DownloadButton";
 import { Spotlight } from "../ui/Spotlight";

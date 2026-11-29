@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 
-export type ProjectFilter = "All" | "React" | "JavaScript" | "Demo";
+export type ProjectFilter = "All" | "FullStack" | "React" | "JavaScript";
 
 interface ProjectTextProps {
   activeFilter?: ProjectFilter;
@@ -12,17 +12,17 @@ interface ProjectTextProps {
 
 const FILTERS: { id: ProjectFilter; label: string }[] = [
   { id: "All", label: "All work" },
+  { id: "FullStack", label: "Full-Stack" },
   { id: "React", label: "React" },
   { id: "JavaScript", label: "JavaScript" },
-  { id: "Demo", label: "Live demo" },
 ];
 
 export function ProjectText({
   activeFilter = "All",
   onFilterChange,
-  visibleCount = 5,
-  totalCount = 5,
-  counts = { All: 5, React: 1, JavaScript: 4, Demo: 3 },
+  visibleCount = 7,
+  totalCount = 7,
+  counts = { All: 7, FullStack: 2, React: 3, JavaScript: 4 },
 }: ProjectTextProps) {
   return (
     <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[var(--hairline)] pb-6 lg:mb-12 lg:flex-row lg:items-end">
@@ -53,8 +53,8 @@ export function ProjectText({
           Featured projects
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Rotate through shipped applications on the left dial to inspect each
-          project&apos;s live preview, demo credentials, and stack on the right.
+          Rotate through shipped full-stack and frontend applications on the
+          left dial to inspect each project&apos;s preview, stack, and links.
         </p>
       </div>
 

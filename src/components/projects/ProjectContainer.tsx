@@ -23,19 +23,56 @@ interface DemoCredential {
 interface ProjectContainerProps {
   image: string;
   title: string;
+  shortTitle: string;
   description: string;
   stack: string[];
   liveLink: string;
   githubLink: string;
   domain: string;
   category: string;
+  isFullStack?: boolean;
   credentials?: DemoCredential[];
 }
 
 const ProjectData: ProjectContainerProps[] = [
   {
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro6.png",
+    title: "Image Resizer & Video Upload",
+    shortTitle: "Cloudinary SaaS",
+    category: "Full-Stack · Cloudinary SaaS",
+    isFullStack: true,
+    description:
+      "A full-stack web application built with Next.js, TypeScript, Prisma, and PostgreSQL, featuring public video uploads and cloud storage powered by Cloudinary, along with an image resizer that supports platform-specific dimensions for Facebook, Instagram, LinkedIn, X (Twitter), and more. Secure authentication is implemented using Clerk.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "TanStack Query",
+      "Cloudinary",
+      "Clerk",
+    ],
+    liveLink: "https://cloudinary-saas-jd2w.vercel.app/",
+    githubLink: "https://github.com/tonmoystark/cloudinary-saas",
+    domain: "cloudinary-saas-jd2w.vercel.app",
+  },
+  {
+    image: "https://ik.imagekit.io/hafizur/portfolio/pro7.png",
+    title: "Project Hub",
+    shortTitle: "Project Hub",
+    category: "Full-Stack · MERN Stack",
+    isFullStack: true,
+    description:
+      "A full-stack project management application featuring custom production-ready authentication, role-based access control (RBAC), project CRUD, team management, member invitations, and dynamic role management.",
+    stack: ["MERN", "React", "Axios", "TailwindCSS", "shadcn/ui", "MongoDB Atlas"],
+    liveLink: "https://project-management-backend-rouge-eight.vercel.app/",
+    githubLink: "https://github.com/tonmoystark/project-management-backend",
+    domain: "project-management-backend-rouge-eight.vercel.app",
+  },
+  {
     image: "https://ik.imagekit.io/hafizur/portfolio/pro1.webp",
     title: "Task Flow Management App",
+    shortTitle: "Task Flow",
     category: "Role-based dashboard",
     description:
       "A task management system with role-based dashboards where admins assign tasks and employees track progress.",
@@ -52,6 +89,7 @@ const ProjectData: ProjectContainerProps[] = [
   {
     image: "https://ik.imagekit.io/hafizur/portfolio/pro2.webp",
     title: "Mood Tracking App",
+    shortTitle: "Mood Tracker",
     category: "Personal analytics UI",
     description:
       "A calm interface to log daily moods and sleep patterns for better self-reflection.",
@@ -66,6 +104,7 @@ const ProjectData: ProjectContainerProps[] = [
   {
     image: "https://ik.imagekit.io/hafizur/portfolio/pro3.webp",
     title: "Bookmark Manager App",
+    shortTitle: "Bookmarks",
     category: "Productivity utility",
     description:
       "A bookmark manager to organize, search, and categorize saved links with tag filters.",
@@ -80,6 +119,7 @@ const ProjectData: ProjectContainerProps[] = [
   {
     image: "https://ik.imagekit.io/hafizur/portfolio/pro4.webp",
     title: "Frontend Developer Portfolio",
+    shortTitle: "Portfolio v1",
     category: "Personal site",
     description:
       "A responsive personal portfolio website built to showcase projects and experience.",
@@ -91,6 +131,7 @@ const ProjectData: ProjectContainerProps[] = [
   {
     image: "https://ik.imagekit.io/hafizur/portfolio/pro5.webp",
     title: "Quiz App",
+    shortTitle: "Quiz App",
     category: "Interactive assessment",
     description:
       "An interactive quiz application with instant feedback and score display.",
@@ -115,21 +156,29 @@ export function ProjectContainer() {
   const [isAutoRotating, setIsAutoRotating] = useState<boolean>(true);
   const [isHoveringDial, setIsHoveringDial] = useState<boolean>(false);
 
+  const isReactEcosystem = (p: ProjectContainerProps) =>
+    p.stack.includes("React") ||
+    p.stack.includes("Next.js") ||
+    p.stack.includes("MERN");
+
   const filterCounts = useMemo<Record<ProjectFilter, number>>(
     () => ({
       All: ProjectData.length,
-      React: ProjectData.filter((p) => p.stack.includes("React")).length,
+      FullStack: ProjectData.filter((p) => Boolean(p.isFullStack)).length,
+      React: ProjectData.filter(isReactEcosystem).length,
       JavaScript: ProjectData.filter((p) => p.stack.includes("JavaScript"))
         .length,
-      Demo: ProjectData.filter((p) => Boolean(p.credentials?.length)).length,
     }),
     [],
   );
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return ProjectData;
-    if (activeFilter === "Demo") {
-      return ProjectData.filter((p) => Boolean(p.credentials?.length));
+    if (activeFilter === "FullStack") {
+      return ProjectData.filter((p) => Boolean(p.isFullStack));
+    }
+    if (activeFilter === "React") {
+      return ProjectData.filter(isReactEcosystem);
     }
     return ProjectData.filter((p) => p.stack.includes(activeFilter));
   }, [activeFilter]);
@@ -385,7 +434,7 @@ export function ProjectContainer() {
                             : "z-10 border-[var(--hairline-strong)] bg-[var(--surface)]/95 opacity-85 hover:scale-105 hover:border-[var(--accent)] hover:opacity-100"
                         }`}
                       >
-                        <div className="relative h-12 w-16 overflow-hidden rounded-lg bg-[var(--bg-deep)] sm:h-14 sm:w-20">
+                        <div className="relative h-11 w-14 overflow-hidden rounded-lg bg-[var(--bg-deep)] sm:h-13 sm:w-18 lg:h-14 lg:w-20">
                           <img
                             src={project.image}
                             alt={project.title}
@@ -514,7 +563,7 @@ export function ProjectContainer() {
                       }`}
                     >
                       {String(origIdx + 1).padStart(2, "0")} ·{" "}
-                      {project.title.split(" ")[0]}
+                      {project.shortTitle}
                     </motion.button>
                   );
                 })}
@@ -606,14 +655,19 @@ export function ProjectContainer() {
                     </span>
                   </div>
 
-                  {activeProject.credentials ? (
+                  {activeProject.isFullStack ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#bfdbfe] bg-[#eff6ff] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium text-[#1d4ed8] dark:border-[#1e3a8a]/70 dark:bg-[#1e3a8a]/40 dark:text-[#93c5fd]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                      Full-Stack app
+                    </span>
+                  ) : activeProject.credentials ? (
                     <span className="inline-flex items-center gap-1.5 rounded-md border border-[#a7f3d0] bg-[#ecfdf5] px-2.5 py-0.5 font-mono-tabular text-[11px] font-medium text-[#047857] dark:border-[#065f46] dark:bg-[#064e3b]/60 dark:text-[#6ee7b7]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--positive)]" />
                       Demo available
                     </span>
                   ) : (
                     <span className="font-mono-tabular text-[11px] text-[var(--ink-muted)]">
-                      Public web app
+                      Frontend app
                     </span>
                   )}
                 </div>

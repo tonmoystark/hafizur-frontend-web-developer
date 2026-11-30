@@ -1,4 +1,3 @@
-
 import { ContactBtn } from "../others/ContactBtn";
 import DownloadButton from "../others/DownloadButton";
 import { Spotlight } from "../ui/Spotlight";
@@ -137,7 +136,7 @@ const Home = () => {
             {/* Quiet Resume Link */}
             <div className="mt-6">
               <a
-                href="./hafizur-frontend-resume.pdf"
+                href="./hafizur-full-stack-web-dev-resume.pdf"
                 download
                 className="inline-flex items-center gap-2 rounded-sm py-1 text-sm text-[var(--ink-muted)] transition-colors duration-150 hover:text-[var(--ink)]"
               >
